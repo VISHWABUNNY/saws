@@ -1,0 +1,63 @@
+# =============================================================
+# SAWS – Smart Automated Weapon System  |  .gitignore
+# =============================================================
+
+# ─── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.spec
+
+# ─── Built Executable ────────────────────────────────────────
+/SAWS
+
+# ─── Virtual Environments ────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+backend/.venv/
+backend/venv/
+
+# ─── ML Model Files (large binaries) ─────────────────────────
+*.pt
+*.onnx
+*.engine
+*.pkl
+*.h5
+*.pb
+
+# ─── Logs & Temp ─────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+*.swp
+
+# ─── IDE / Editor ────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ─── OS ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Media / Screencast ──────────────────────────────────────
+*.webm
+*.mp4
+*.avi
+
+# ─── Credentials / Secrets ───────────────────────────────────
+.env
+.env.local
+secrets.py

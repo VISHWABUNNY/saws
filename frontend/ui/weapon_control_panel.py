@@ -1,0 +1,63 @@
+from PyQt5 import QtCore, QtWidgets
+
+
+class WeaponControlPanel(QtWidgets.QGroupBox):
+    """
+    UI panel for weapon/pan-tilt controls.
+    """
+    def __init__(self, parent=None):
+        super().__init__('Weapon Control', parent)
+        # Responsive sizing
+        self.setSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Preferred)
+        layout = QtWidgets.QVBoxLayout(self)
+        layout.setContentsMargins(8, 6, 8, 6)
+        layout.setSpacing(4)
+        grid = QtWidgets.QGridLayout()
+        grid.setSpacing(4)
+        layout.addLayout(grid)
+        self.btn_up = QtWidgets.QPushButton('▲')
+        self.btn_left = QtWidgets.QPushButton('◀')
+        self.btn_fire = QtWidgets.QPushButton('FIRE')
+        self.btn_fire.setObjectName('btn_destructive')
+        self.btn_right = QtWidgets.QPushButton('▶')
+        self.btn_down = QtWidgets.QPushButton('▼')
+        for b in (self.btn_up, self.btn_left, self.btn_right, self.btn_down):
+            b.setObjectName('btn_outline')
+            b.setFixedSize(60, 60)
+        self.btn_fire.setFixedSize(60, 60)
+        grid.setColumnStretch(0, 1)
+        grid.setColumnStretch(1, 0)
+        grid.setColumnStretch(2, 1)
+        grid.addWidget(self.btn_up, 0, 1, QtCore.Qt.AlignCenter)
+        grid.addWidget(self.btn_left, 1, 0, QtCore.Qt.AlignRight)
+        grid.addWidget(self.btn_fire, 1, 1, QtCore.Qt.AlignCenter)
+        grid.addWidget(self.btn_right, 1, 2, QtCore.Qt.AlignLeft)
+        grid.addWidget(self.btn_down, 2, 1, QtCore.Qt.AlignCenter)
+        self.slider_pan = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider_pan.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
+        self.slider_pan.setFixedHeight(20)
+        self.lbl_pan_val = QtWidgets.QLabel('Pan: 0°')
+        self.slider_tilt = QtWidgets.QSlider(QtCore.Qt.Horizontal)
+        self.slider_tilt.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
+        self.slider_tilt.setFixedHeight(20)
+        self.lbl_tilt_val = QtWidgets.QLabel('Tilt: 0°')
+        layout.addWidget(self.lbl_pan_val)
+        layout.addWidget(self.slider_pan)
+        layout.addWidget(self.lbl_tilt_val)
+        layout.addWidget(self.slider_tilt)
+        btns = QtWidgets.QHBoxLayout()
+        self.btn_home = QtWidgets.QPushButton('Home')
+        self.btn_home.setObjectName('btn_outline')
+        self.btn_stop = QtWidgets.QPushButton('STOP')
+        self.btn_stop.setObjectName('btn_destructive')
+        self.btn_track = QtWidgets.QPushButton('Enable Track')
+        self.btn_track.setObjectName('btn_primary')
+        self.btn_track.setCheckable(True)
+        for b in (self.btn_home, self.btn_track, self.btn_stop):
+            b.setMinimumHeight(36)
+            b.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
+        btns.addWidget(self.btn_home)
+        btns.addWidget(self.btn_track)
+        btns.addWidget(self.btn_stop)
+        layout.addLayout(btns)
+        self.setLayout(layout)

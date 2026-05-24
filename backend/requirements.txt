@@ -1,0 +1,27 @@
+# Core GUI Framework
+PyQt5>=5.15.10
+PyQt5-sip>=12.13.0
+
+# Computer Vision and Video Processing
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+
+# Machine Learning (Optional - for YOLO detection)
+ultralytics>=8.0.0
+torch>=2.0.0
+
+# Serial Communication
+pyserial>=3.5
+
+# Numerical Computing
+numpy>=1.26.0
+
+# Image Processing (if using CLIP/uniform detection)
+Pillow>=10.2.0
+
+# System metrics
+psutil>=5.9.0
+
+# 3D Model Viewer
+trimesh>=4.0.0
+PyOpenGL>=3.1.0
